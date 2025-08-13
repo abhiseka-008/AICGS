@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - AIGCGS{% endblock %}
+{% block content %}
+<div class="dashboard-container">
+    <!-- Welcome Header -->
+    <div class="welcome-section">
+        <div class="welcome-content">
+            <h1 class="welcome-title"><span class="wave">👋</span> Welcome back, {{ current_user.name }}!</h1>
+            <p class="welcome-subtitle">Here's your personalized career dashboard. Let's explore your future.</p>
+        </div>
+        <div class="welcome-actions">
+            <a href="{{ url_for('profile') }}" class="cta-button primary">
+                <span>⚡</span>
+                <span>Update Profile & Get New Recommendations</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recommendations Overview -->
+    {% if user_recommendations %}
+    <div class="recommendations-overview">
+        <div class="section-header">
+            <h2>Your Top Recommendations</h2>
+            <a href="{{ url_for('recommendations_page') }}" class="view-all-btn">View All →</a>
+        </div>
+        <div class="recommendations-grid">
+            <!-- Recommended Jobs -->
+            <div class="recommendation-category">
+                <h3><span class="category-icon">💼</span> Recommended Jobs</h3>
+                <div class="recommendation-cards">
+                    {% set job_count = 0 %}
+                    {% for rec in user_recommendations %}
+                        {% if rec in class_types.get('jobs', []) and job_count < 3 %}
+                            <div class="rec-card job-card" onclick="exploreOpportunity('{{ rec }}')">
+                                <h4>{{ rec }}</h4>
+                                <p>Click to explore related job openings.</p>
+                            </div>
+                            {% set job_count = job_count + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if job_count == 0 %}<p class="no-recs">No job recommendations yet. Update your profile!</p>{% endif %}
+                </div>
+            </div>
+            <!-- Recommended Courses -->
+            <div class="recommendation-category">
+                <h3><span class="category-icon">📚</span> Recommended Courses</h3>
+                <div class="recommendation-cards">
+                    {% set course_count = 0 %}
+                    {% for rec in user_recommendations %}
+                        {% if rec in class_types.get('courses', []) and course_count < 3 %}
+                            <div class="rec-card course-card" onclick="exploreOpportunity('{{ rec }}')">
+                                <h4>{{ rec }}</h4>
+                                <p>Click to explore related learning paths.</p>
+                            </div>
+                            {% set course_count = course_count + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                     {% if course_count == 0 %}<p class="no-recs">No course recommendations yet. Update your profile!</p>{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Message for users with no recommendations yet -->
+    <div class="empty-state">
+        <div class="empty-icon">🤖</div>
+        <h3>Let's Find Your Path!</h3>
+        <p>Your dashboard is ready. Complete your profile to unlock personalized, AI-powered career and course recommendations.</p>
+        <a href="{{ url_for('profile') }}" class="cta-button primary"><span>📝</span> Create My Profile Now</a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Opportunity Modal (Pop-up) -->
+<div id="opportunity-modal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">Opportunities</h3>
+            <button class="modal-close">×</button>
+        </div>
+        <div class="modal-body" id="opportunity-content">
+            <!-- Loading spinner and content will be injected here by JavaScript -->
+        </div>
+    </div>
+</div>
+{% endblock %}

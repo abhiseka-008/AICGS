@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Welcome to AIGCGS - Your AI Career Guide{% endblock %}
+{% block auth_content %}
+<div class="landing-page">
+    <header class="landing-header">
+        <div class="container">
+            <nav class="landing-nav">
+                <div class="nav-brand">
+                    <span class="brand-icon">🚀</span>
+                    AIGCGS
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main class="landing-hero">
+        <div class="container hero-content">
+            <h1 class="hero-title">Navigate Your Career Path with Confidence</h1>
+            <p class="hero-subtitle">AIGCGS uses AI to provide personalized career and course recommendations, helping you discover, learn, and grow, no matter your stage in life.</p>
+            
+            <!-- Unified Call to Action -->
+            <a href="{{ url_for('auth') }}" class="cta-button primary" style="padding: 1rem 2.5rem; font-size: 1.2rem;">
+                Get Started Now →
+            </a>
+        </div>
+    </main>
+    <footer class="landing-footer">
+        <p>© {{ current_year }} AIGCGS. Empowering Careers with AI.</p>
+    </footer>
+</div>
+{% endblock %}

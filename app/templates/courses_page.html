@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}All Courses - AIGCGS{% endblock %}
+{% block content %}
+<div class="data-page-container">
+    <div class="page-header">
+        <h1>Browse All Courses</h1>
+        <p>A complete listing of all courses in the AIGCGS database.</p>
+    </div>
+    <div class="data-grid">
+        {% for course in courses %}
+        <div class="opportunity-card">
+            <h5>{{ course.course_name }}</h5>
+            <p><strong>Institution:</strong> {{ course.institution or 'N/A' }}</p>
+            <p><strong>Location:</strong> {{ course.location or 'N/A' }}</p>
+            <p><strong>Fees:</strong> {{ course.course_fees or 'N/A' }}</p>
+        </div>
+        {% else %}
+        <div class="empty-state" style="grid-column: 1 / -1;">
+            <p>No courses found in the database at the moment. Please check back later.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

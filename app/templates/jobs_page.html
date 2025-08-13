@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Job Market - AIGCGS{% endblock %}
+{% block content %}
+<div class="data-page-container">
+    <div class="page-header">
+        <h1>Job Market</h1>
+        <p>A complete listing of all jobs in the AIGCGS database. Use your profile to get personalized recommendations!</p>
+    </div>
+    <div class="data-grid">
+        {% for job in jobs %}
+        <div class="opportunity-card">
+            <h5>{{ job.job_title }}</h5>
+            <p><strong>Company:</strong> {{ job.company or 'N/A' }}</p>
+            <p><strong>Location:</strong> {{ job.job_location or 'N/A' }}</p>
+            <p><strong>Salary:</strong> {{ job.salary_range or 'N/A' }}</p>
+            <p><strong>Skills:</strong> {{ job.required_skills or 'N/A' }}</p>
+        </div>
+        {% else %}
+        <div class="empty-state" style="grid-column: 1 / -1;">
+            <p>No jobs found in the database at the moment. Please check back later.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

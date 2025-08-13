@@ -1,0 +1,89 @@
+{
+  "profile_features_config": {
+    "numerical_cols": [
+      "age"
+    ],
+    "categorical_cols": [
+      "gender",
+      "location",
+      "economic_status"
+    ],
+    "text_cols": [
+      "educational_detail",
+      "major_subjects",
+      "other_courses",
+      "interests",
+      "skills",
+      "personality_description",
+      "languages"
+    ],
+    "multi_choice_text_cols": [
+      "skills",
+      "interests",
+      "languages",
+      "educational_detail",
+      "major_subjects",
+      "other_courses"
+    ],
+    "context_cols": [
+      "location",
+      "economic_status",
+      "age",
+      "gender"
+    ]
+  },
+  "adaptive_weight_config": {
+    "base_weights": {
+      "overall_similarity_weight": 0.7,
+      "location_match_bonus": 0.15,
+      "socioeconomic_adjustment": 0.1,
+      "skill_relevance_boost": 0.05
+    },
+    "context_adjustments": {
+      "location": {
+        "Rural": {
+          "location_match_bonus": 0.1,
+          "socioeconomic_adjustment": 0.05
+        },
+        "Urban": {
+          "overall_similarity_weight": 0.05,
+          "skill_relevance_boost": 0.05
+        },
+        "Semi-urban": {
+          "location_match_bonus": 0.05,
+          "overall_similarity_weight": 0.05
+        }
+      },
+      "economic_status": {
+        "Low income": {
+          "socioeconomic_adjustment": 0.15,
+          "location_match_bonus": 0.05
+        },
+        "Middle income": {
+          "overall_similarity_weight": 0.05,
+          "skill_relevance_boost": 0.05
+        },
+        "High income": {
+          "overall_similarity_weight": 0.1,
+          "skill_relevance_boost": 0.1
+        }
+      },
+      "age": {
+        "young": {
+          "skill_relevance_boost": 0.1,
+          "overall_similarity_weight": 0.05
+        },
+        "mid": {
+          "overall_similarity_weight": 0.1,
+          "socioeconomic_adjustment": 0.05
+        },
+        "senior": {
+          "location_match_bonus": 0.1,
+          "socioeconomic_adjustment": 0.1
+        }
+      }
+    }
+  },
+  "training_timestamp": "2025-08-13T10:22:28.323029",
+  "mare_version": "1.0.0"
+}

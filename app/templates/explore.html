@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Explore Careers - AIGCGS{% endblock %}
+{% block content %}
+<div class="explore-container">
+    <div class="page-header">
+        <h1>Explore Careers & Courses</h1>
+        <p>Discover a sample of the jobs and courses available in our database. Complete your profile for personalized results!</p>
+    </div>
+    <div class="explore-section">
+        <h2>Featured Jobs</h2>
+        <div class="data-grid">
+            {% for job in sample_jobs %}
+            <div class="opportunity-card">
+                <h5>{{ job.job_title }}</h5>
+                <p><strong>Company:</strong> {{ job.company or 'N/A' }}</p>
+                <p><strong>Location:</strong> {{ job.job_location or 'N/A' }}</p>
+                <p><strong>Salary:</strong> {{ job.salary_range or 'N/A' }}</p>
+            </div>
+            {% else %}
+            <p>No sample jobs to display.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="explore-section">
+        <h2>Featured Courses</h2>
+        <div class="data-grid">
+            {% for course in sample_courses %}
+            <div class="opportunity-card">
+                <h5>{{ course.course_name }}</h5>
+                <p><strong>Institution:</strong> {{ course.institution or 'N/A' }}</p>
+                <p><strong>Location:</strong> {{ course.location or 'N/A' }}</p>
+                <p><strong>Fees:</strong> {{ course.course_fees or 'N/A' }}</p>
+            </div>
+            {% else %}
+            <p>No sample courses to display.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

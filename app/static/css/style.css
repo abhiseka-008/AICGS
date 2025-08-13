@@ -1,0 +1,319 @@
+/* ==========================================================================
+   File: app/static/css/style.css
+   Description: The complete, polished CSS for the AIGCGS application.
+   This file handles all visual styling, layout, and responsiveness.
+   ========================================================================== */
+
+/* ==========================================================================
+   Global Styles & Variables
+   ========================================================================== */
+:root {
+    --primary-color: #4a69bd;
+    --secondary-color: #6a89cc;
+    --accent-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --light-color: #ffffff;
+    --dark-color: #2c3e50;
+    --grey-light: #f4f7f6;
+    --grey-medium: #dfe4ea;
+    --grey-dark: #576574;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --border-radius: 12px;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --sidebar-width: 260px;
+    --topbar-height: 70px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--grey-light);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   Landing & Auth Pages
+   ========================================================================== */
+.landing-page, .auth-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--light-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.landing-hero {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    color: var(--light-color);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    max-width: 700px;
+    margin: 1rem auto 3rem;
+    opacity: 0.9;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button.primary { background-color: var(--accent-color); color: var(--light-color); }
+.cta-button.secondary { background-color: rgba(255,255,255,0.2); color: var(--light-color); }
+.cta-button:hover { transform: scale(1.05); }
+
+.landing-footer {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Auth Choice Page */
+.auth-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.auth-container > div {
+    max-width: 500px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.brand-logo { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; color: var(--light-color); }
+.brand-logo .brand-icon { font-size: 2.5rem; }
+.auth-buttons { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+.auth-btn { padding: 1rem; border-radius: var(--border-radius); text-align: left; background-color: rgba(255,255,255,0.9); color: var(--dark-color); display: flex; align-items: center; gap: 1rem; }
+.btn-text .btn-title { font-weight: 600; font-size: 1.1rem; }
+.btn-text .btn-subtitle { font-size: 0.9rem; opacity: 0.8; }
+.back-link { margin-top: 2rem; display: inline-block; opacity: 0.8; color: var(--light-color); }
+
+/* Auth Form Pages (Login/Signup) */
+.auth-form-container {
+    max-width: 450px;
+    width: 100%;
+    background: var(--light-color);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    color: var(--dark-color);
+}
+
+.form-header { text-align: center; margin-bottom: 2rem; }
+.form-header h1 { font-size: 2rem; }
+.form-header .brand-logo { color: var(--dark-color); }
+.auth-form .form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; }
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--grey-medium);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    background-color: var(--light-color);
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--primary-color); outline: none; }
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--light-color);
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.submit-button:hover { background-color: #3b5bb0; }
+.form-footer { text-align: center; margin-top: 1.5rem; color: var(--grey-dark); }
+
+/* ==========================================================================
+   Main Application Layout (Authenticated)
+   ========================================================================== */
+.main-layout { display: flex; }
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar .nav-brand { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; color: var(--light-color); margin-bottom: 2rem; }
+.nav-links { list-style: none; }
+.nav-link { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; border-radius: 8px; color: var(--grey-medium); margin-bottom: 0.5rem; transition: all 0.2s ease; }
+.nav-link:hover { background-color: #3c4a5e; color: var(--light-color); }
+.nav-link.active { background-color: var(--primary-color); color: var(--light-color); font-weight: 600; }
+.sidebar-footer { margin-top: auto; }
+.logout-button { background-color: rgba(231, 76, 60, 0.2); color: #ff7675; }
+.logout-button:hover { background-color: rgba(231, 76, 60, 0.4); color: var(--light-color); }
+
+.content-wrapper { width: 100%; margin-left: var(--sidebar-width); transition: margin-left 0.3s ease; }
+.top-bar { height: var(--topbar-height); background: var(--light-color); border-bottom: 1px solid var(--grey-light); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; position: sticky; top: 0; z-index: 900; }
+.menu-toggle-btn { display: none; background: none; border: none; cursor: pointer; font-size: 1.5rem; }
+.user-info { display: flex; align-items: center; gap: 1rem; }
+.user-avatar { width: 40px; height: 40px; border-radius: 50%; background-color: var(--primary-color); color: var(--light-color); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+.content { padding: 2rem; }
+
+/* ==========================================================================
+   Content Pages (Dashboard, Profile, etc.)
+   ========================================================================== */
+.page-header { margin-bottom: 2rem; }
+.page-header h1 { font-size: 2rem; }
+
+.welcome-section { background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: var(--light-color); padding: 2.5rem; border-radius: 20px; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; }
+.welcome-title { color: var(--light-color); font-size: 2rem; }
+.wave { display: inline-block; animation: wave 2s infinite; transform-origin: 70% 70%; }
+@keyframes wave { 0% { transform: rotate(0deg); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-8deg); } 30% { transform: rotate(14deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(10deg); } 60% { transform: rotate(0deg); } 100% { transform: rotate(0deg); } }
+
+.recommendations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.rec-card { background: var(--light-color); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow); cursor: pointer; transition: all 0.2s ease; border-left: 5px solid; }
+.rec-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+.rec-card.job-card { border-color: var(--primary-color); }
+.rec-card.course-card { border-color: var(--accent-color); }
+
+.empty-state { text-align: center; padding: 4rem; background: var(--light-color); border-radius: 20px; }
+.empty-icon { font-size: 4rem; margin-bottom: 1rem; }
+
+/* Profile Form Page */
+.profile-form-card { background: var(--light-color); padding: 2rem; border-radius: 20px; box-shadow: var(--shadow); }
+#profile-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.form-actions { margin-top: 2rem; text-align: right; }
+.form-actions .submit-button { width: auto; }
+
+/* Multi-select dropdown */
+.custom-multiselect { position: relative; }
+.multiselect-display { width: 100%; padding: 12px 15px; border: 1px solid var(--grey-medium); border-radius: 8px; cursor: pointer; background-color: var(--light-color); min-height: 48px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.multiselect-display.placeholder { color: var(--grey-dark); }
+.checkbox-group { display: none; position: absolute; background-color: white; border: 1px solid var(--grey-medium); border-radius: 8px; max-height: 250px; overflow-y: auto; width: 100%; z-index: 100; box-shadow: var(--shadow); margin-top: 0.5rem; }
+.checkbox-group.visible { display: block; }
+.checkbox-group label { display: block; padding: 8px 12px; font-weight: normal; cursor: pointer; }
+.checkbox-group label:hover { background-color: var(--grey-light); }
+
+/* Data Pages (Jobs, Courses, Explore) */
+.data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.opportunity-card { background: var(--light-color); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow); transition: all 0.2s ease; }
+.opportunity-card:hover { transform: translateY(-5px); }
+.opportunity-card h5 { margin-bottom: 0.5rem; }
+.opportunity-card p { font-size: 0.9rem; margin-bottom: 0.25rem; color: var(--grey-dark); }
+
+/* ==========================================================================
+   Modal (Pop-up) Styles
+   ========================================================================== */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px); z-index: 2000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+.modal:not(.hidden) { opacity: 1; visibility: visible; }
+.modal-content { background: var(--light-color); border-radius: 20px; max-width: 800px; width: 90%; max-height: 85vh; display: flex; flex-direction: column; transform: scale(0.95); transition: transform 0.3s ease; }
+.modal:not(.hidden) .modal-content { transform: scale(1); }
+.modal-header { padding: 1.5rem; border-bottom: 1px solid var(--grey-light); display: flex; justify-content: space-between; align-items: center; }
+.modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+.modal-body { padding: 1.5rem; overflow-y: auto; }
+.modal-footer { padding: 1.5rem; border-top: 1px solid var(--grey-light); text-align: right; }
+.modal-loading { text-align: center; padding: 3rem; }
+
+/* ==========================================================================
+   Utility & Other Components
+   ========================================================================== */
+.hidden { display: none !important; }
+
+/* Loading Spinner */
+#loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.8); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.spinner { border: 5px solid var(--grey-light); border-top: 5px solid var(--primary-color); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Flash Messages */
+.flash-messages { position: fixed; top: 20px; right: 20px; z-index: 3000; width: 300px; }
+.flash-message { padding: 1rem; border-radius: 8px; color: var(--light-color); margin-bottom: 1rem; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; }
+.flash-success { background-color: var(--accent-color); }
+.flash-danger { background-color: var(--danger-color); }
+.flash-warning { background-color: var(--warning-color); color: var(--dark-color); }
+.flash-info { background-color: var(--primary-color); }
+.flash-close { background: none; border: none; color: inherit; font-size: 1.2rem; cursor: pointer; }
+
+/* Recommendations Page */
+.recommendations-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.column-header { padding: 1rem; border-radius: var(--border-radius); color: var(--light-color); margin-bottom: 1rem; }
+.job-header { background: var(--primary-color); }
+.course-header { background: var(--accent-color); }
+.rec-card-full { background: var(--light-color); padding: 1.5rem; border-radius: var(--border-radius); box-shadow: var(--shadow); cursor: pointer; transition: all 0.2s ease; margin-bottom: 1rem; position: relative; }
+.rec-card-full:hover { transform: translateY(-5px); }
+.explore-arrow { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 1.5rem; color: var(--grey-medium); }
+
+/* Error Pages */
+.error-page-container { width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+.error-code { font-size: 8rem; font-weight: 700; line-height: 1; color: var(--primary-color); }
+.error-page-container.auth-bg .error-code, .error-page-container.auth-bg h1 { color: var(--light-color); }
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .sidebar { transform: translateX(-100%); z-index: 1100; }
+    .sidebar.open { transform: translateX(0); }
+    .content-wrapper { margin-left: 0; }
+    .menu-toggle-btn { display: block; }
+}
+
+@media (max-width: 768px) {
+    .recommendations-grid, .recommendations-layout, .data-grid { grid-template-columns: 1fr; }
+    .welcome-section { flex-direction: column; text-align: center; gap: 1.5rem; }
+    .auth-form-container, .auth-container > div { padding: 2rem; }
+    .content { padding: 1rem; }
+    .hero-title { font-size: 2.5rem; }
+}

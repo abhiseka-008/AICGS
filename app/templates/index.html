@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}My Profile - AIGCGS{% endblock %}
+{% block content %}
+<div class="profile-container">
+    <div class="page-header">
+        <h1>Your Career Profile</h1>
+        <p>Fill out or update your profile below. The more details you provide, the better your recommendations will be!</p>
+    </div>
+
+    <!-- Resume Upload Section -->
+    <div class="profile-form-card" style="margin-bottom: 2rem;">
+        <h4>🚀 Fast-Track Your Profile</h4>
+        <p>Upload your resume (.pdf, .docx, .txt) and let our AI parse it to fill out your profile automatically.</p>
+        <input type="file" id="resume-upload" accept=".pdf,.docx,.txt" style="margin-top: 0.5rem;">
+        <button id="upload-btn" class="submit-button" style="width: auto; margin-top: 1rem; padding: 0.8rem 1.5rem;">Upload and Parse</button>
+    </div>
+
+    <div class="profile-form-card">
+        <form id="profile-form">
+            <!-- Form fields will be dynamically generated here by script.js -->
+        </form>
+        <div class="form-actions">
+            <button id="submit-btn" class="submit-button">
+                <span>🚀</span> Get My Recommendations
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- This is the results modal that pops up after submitting the profile -->
+<div id="results-modal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Your New Recommendations!</h3>
+            <button class="modal-close">×</button>
+        </div>
+        <div class="modal-body" id="results-content">
+            <p>Based on your updated profile, here are your new top fits:</p>
+            <div class="recommendations-layout">
+                <div id="job-recommendations">
+                    <h4><span class="category-icon">💼</span> Recommended Jobs</h4>
+                    <ul id="job-list"></ul>
+                </div>
+                <div id="course-recommendations">
+                    <h4><span class="category-icon">📚</span> Recommended Courses</h4>
+                    <ul id="course-list"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <a href="{{ url_for('recommendations_page') }}" class="cta-button secondary">View All Recommendations</a>
+            <a href="{{ url_for('home') }}" class="cta-button primary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Pass data from Flask to JavaScript for dynamic form generation -->
+<script>
+    window.dependencyMap = {{ dependency_map | tojson }};
+    window.userProfile = {{ user_profile | tojson if user_profile else 'null' }};
+    window.classTypes = {{ class_types | tojson }};
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Create Account - AIGCGS{% endblock %}
+{% block auth_content %}
+<body class="auth-bg">
+    <div class="auth-form-container">
+        <div class="form-header">
+            <a href="{{ url_for('landing') }}" class="brand-logo">
+                <span class="brand-icon">🚀</span>
+                <h2>AIGCGS</h2>
+            </a>
+            <h1>Create Your Account</h1>
+            <p>Let's get you started on your career journey!</p>
+        </div>
+        <!-- Display Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                 <div class="form-flash-messages">
+                 {% for category, message in messages %}
+                     <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                 {% endfor %}
+                 </div>
+             {% endif %}
+         {% endwith %}
+        <form method="POST" action="{{ url_for('signup') }}" class="auth-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g., Ada Lovelace" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="e.g., ada.lovelace@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter a secure password" required>
+            </div>
+            <button type="submit" class="submit-button">Create Account</button>
+        </form>
+        <div class="form-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Sign In</a></p>
+        </div>
+    </div>
+</body>
+{% endblock %}

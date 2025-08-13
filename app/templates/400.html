@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found (404){% endblock %}
+
+{# This block shows for logged-in users #}
+{% block content %}
+<div class="error-page-container">
+    <div class="error-code">404</div>
+    <h1>Oops! Page Not Found</h1>
+    <p>Sorry, the page you are looking for doesn't exist or has been moved.</p>
+    <a href="{{ url_for('home') }}" class="cta-button primary">Go to Dashboard</a>
+</div>
+{% endblock %}
+
+{# This block shows for logged-out users #}
+{% block auth_content %}
+<div class="error-page-container auth-bg">
+    <div class="error-code">404</div>
+    <h1>Oops! Page Not Found</h1>
+    <p>Sorry, the page you are looking for doesn't exist or has been moved.</p>
+    <a href="{{ url_for('landing') }}" class="cta-button primary">Go to Homepage</a>
+</div>
+{% endblock %}

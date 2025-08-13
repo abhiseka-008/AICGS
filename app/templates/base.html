@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AIGCGS{% endblock %}</title>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Any extra CSS for specific pages -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- This block renders content for authenticated (logged-in) users -->
+    {% if current_user.is_authenticated %}
+    <div class="main-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <a href="{{ url_for('home') }}" class="nav-brand">
+                    <span class="brand-icon">🚀</span>
+                    <span>AIGCGS</span>
+                </a>
+            </div>
+                         
+            <ul class="nav-links">
+                <!-- Navigation links with icons -->
+                <li><a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
+                    <span class="nav-icon">🏠</span> <span class="nav-text">Home</span>
+                </a></li>
+                <li><a href="{{ url_for('profile') }}" class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}">
+                    <span class="nav-icon">👤</span> <span class="nav-text">My Profile</span>
+                </a></li>
+                 <li><a href="{{ url_for('recommendations_page') }}" class="nav-link {% if request.endpoint == 'recommendations_page' %}active{% endif %}">
+                    <span class="nav-icon">🎯</span> <span class="nav-text">Recommendations</span>
+                </a></li>
+                <li><a href="{{ url_for('explore') }}" class="nav-link {% if request.endpoint == 'explore' %}active{% endif %}">
+                    <span class="nav-icon">🔍</span> <span class="nav-text">Explore</span>
+                </a></li>
+                <li><a href="{{ url_for('courses_page') }}" class="nav-link {% if request.endpoint == 'courses_page' %}active{% endif %}">
+                    <span class="nav-icon">📚</span> <span class="nav-text">Courses</span>
+                </a></li>
+                <li><a href="{{ url_for('jobs_page') }}" class="nav-link {% if request.endpoint == 'jobs_page' %}active{% endif %}">
+                    <span class="nav-icon">💼</span> <span class="nav-text">Job Market</span>
+                </a></li>
+                <li><a href="{{ url_for('skills') }}" class="nav-link {% if request.endpoint == 'skills' %}active{% endif %}">
+                    <span class="nav-icon">⚡</span> <span class="nav-text">Skills</span>
+                </a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">
+                    <span class="nav-icon">ℹ️</span> <span class="nav-text">About</span>
+                </a></li>
+            </ul>
+            <div class="sidebar-footer">
+                 <a href="{{ url_for('logout') }}" class="nav-link logout-button">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </div>
+        </nav>
+        <!-- Main Content Area -->
+        <div class="content-wrapper">
+             <!-- Top Bar -->
+            <header class="top-bar">
+                <button id="menu-toggle" class="menu-toggle-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <div class="user-info">
+                    <span class="user-greeting">Hello, <strong>{{ current_user.name }}</strong>!</span>
+                    <div class="user-avatar">{{ current_user.name[0].upper() }}</div>
+                </div>
+            </header>
+            <main class="content">
+                <!-- Flash Messages for notifications -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        <span>{{ message }}</span>
+                        <button class="flash-close">×</button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+                <!-- Main page content is injected here -->
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    {% else %}
+    <!-- This block renders content for non-authenticated users (e.g., landing, login, signup pages) -->
+    {% block auth_content %}{% endblock %}
+    {% endif %}
+    <!-- Global loading spinner -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+    <!-- Main JavaScript file -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <!-- Any extra JS for specific pages -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

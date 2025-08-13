@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}My Recommendations - AIGCGS{% endblock %}
+{% block content %}
+<div class="recommendations-page-container">
+    <div class="page-header">
+        <h1>All Recommendations</h1>
+        <p>Here are all the jobs and courses recommended for you based on your profile. Click on any item to explore opportunities.</p>
+    </div>
+    {% if recommendations %}
+    <div class="recommendations-layout">
+        <!-- Recommended Jobs Column -->
+        <div class="recommendation-column">
+            <div class="column-header job-header">
+                <span class="category-icon">💼</span>
+                <h2>Recommended Jobs</h2>
+            </div>
+            <div class="cards-container">
+                {% for rec in recommendations %}
+                    {% if rec in class_types.get('jobs', []) %}
+                    <div class="rec-card-full job-card" onclick="exploreOpportunity('{{ rec }}')">
+                        <h4>{{ rec }}</h4>
+                        <p>Click to explore current openings and details.</p>
+                        <span class="explore-arrow">→</span>
+                        <!-- Placeholder for XAI explanation -->
+                        <div class="xai-explanation">
+                            <!-- e.g., <p><strong>Why this suggestion?</strong> Because of your skills in Python...</p> -->
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        <!-- Recommended Courses Column -->
+        <div class="recommendation-column">
+            <div class="column-header course-header">
+                <span class="category-icon">📚</span>
+                <h2>Recommended Courses</h2>
+            </div>
+             <div class="cards-container">
+                {% for rec in recommendations %}
+                    {% if rec in class_types.get('courses', []) %}
+                    <div class="rec-card-full course-card" onclick="exploreOpportunity('{{ rec }}')">
+                        <h4>{{ rec }}</h4>
+                        <p>Click to explore learning paths and institutions.</p>
+                        <span class="explore-arrow">→</span>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Message for users with no recommendations yet -->
+    <div class="empty-state">
+        <div class="empty-icon">🤖</div>
+        <h3>No Recommendations Found</h3>
+        <p>It looks like you haven't generated any recommendations yet. Complete your profile to get started!</p>
+        <a href="{{ url_for('profile') }}" class="cta-button primary"><span>📝</span> Create My Profile</a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Opportunity Modal (Pop-up) -->
+<div id="opportunity-modal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">Opportunities</h3>
+            <button class="modal-close">×</button>
+        </div>
+        <div class="modal-body" id="opportunity-content">
+            <!-- Loading spinner and content will be injected here by JavaScript -->
+            <!-- This is also where the AI-generated narrative would be displayed -->
+        </div>
+    </div>
+</div>
+{% endblock %}
